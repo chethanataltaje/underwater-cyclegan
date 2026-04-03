@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+
+# Dataset
+dataset/
+
+# Checkpoints
+checkpoints/
+
+# Samples
+samples/
+
+# Env
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+# Gradio temp files
+.gradio/
+
+# Test outputs
+epoch_comparison/
+
+# Test images
+test.jpg
+
+# Optional test scripts
+test.py
