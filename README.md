@@ -2,17 +2,17 @@
 
 ## Overview
 
-Underwater images often suffer from **color distortion, haze, and low contrast** due to light absorption and scattering in water.
-This project uses **CycleGAN (unpaired image-to-image translation)** enhanced with **Perceptual Loss (VGG19)** to restore natural colors and improve visual clarity.
+Underwater images often suffer from **color distortion, haze, and low contrast** due to light absorption and scattering.
+This project leverages **CycleGAN (unpaired image-to-image translation)** enhanced with **Perceptual Loss (VGG19)** to restore natural colors and improve visual clarity.
 
 ---
 
 ## Objectives
 
-* Enhance underwater images without paired datasets
+* Enhance underwater images without requiring paired datasets
 * Restore realistic colors and textures
 * Reduce haze and improve contrast
-* Build an interactive demo for real-time usage
+* Provide an interactive demo for real-time usage
 
 ---
 
@@ -20,23 +20,25 @@ This project uses **CycleGAN (unpaired image-to-image translation)** enhanced wi
 
 ### CycleGAN
 
-* Learns mapping between:
+* Learns mapping between two domains:
 
-  * Domain A: Underwater images
-  * Domain B: Clear images
+  * **Domain A:** Underwater images
+  * **Domain B:** Clear images
 * Uses:
 
   * Adversarial Loss
   * Cycle Consistency Loss
   * Identity Loss
 
-### Perceptual Loss
+---
 
-* Uses VGG19 to extract high-level features
-* Compares generated and target images in **feature space instead of pixel space**
+### Perceptual Loss (VGG19)
+
+* Extracts high-level visual features using VGG19
+* Compares images in **feature space instead of pixel space**
 * Improves:
 
-  * Texture sharpness
+  * Texture quality
   * Color realism
   * Structural consistency
 
@@ -53,7 +55,6 @@ underwater_cyclegan/
 ├── utils.py
 ├── perceptual_loss.py
 ├── train.py
-├── inference.py
 ├── app.py
 │
 ├── dataset/
@@ -69,8 +70,6 @@ underwater_cyclegan/
 
 ## Installation
 
-Install dependencies:
-
 ```bash
 pip install torch torchvision torchaudio
 pip install gradio pillow tqdm numpy scikit-image
@@ -80,7 +79,7 @@ pip install gradio pillow tqdm numpy scikit-image
 
 ## Dataset Setup
 
-Organize dataset as:
+Organize your dataset as:
 
 ```
 dataset/
@@ -97,38 +96,32 @@ dataset/
 
 ## Training
 
-Run training:
-
 ```bash
 python train.py
 ```
 
-### Training Details:
+### Training Configuration:
 
-* Image size: 256×256
-* Batch size: 1 (important for GAN stability)
-* Epochs: 100–200 recommended
+* Image size: **128 × 128**
+* Batch size: **1** (important for GAN stability)
+* Epochs: **~20–30 (optimal for this setup)**
 
 ### Outputs:
 
 * Model checkpoints → `checkpoints/`
-* Sample results → `samples/`
+* Sample outputs → `samples/`
 
 ---
 
 ## Inference
 
-Test on a single image:
-
-```bash
-python inference.py --input input.jpg --output output.jpg
-```
+Run the trained model on an image using the Gradio app or custom scripts.
 
 ---
 
 ## Web Demo (Gradio)
 
-Launch interactive app:
+Launch the interactive demo:
 
 ```bash
 python app.py
@@ -145,7 +138,7 @@ http://127.0.0.1:7860
 * Upload underwater image
 * Real-time enhancement
 * Side-by-side comparison
-* Clean UI using Gradio
+* Clean UI
 
 ---
 
@@ -155,10 +148,10 @@ http://127.0.0.1:7860
 
 * Enhanced color balance
 * Reduced haze
-* Better contrast
-* Sharper textures
+* Improved contrast
+* Better visual clarity
 
-### Evaluation Metrics:
+### Metrics Used:
 
 * PSNR (Peak Signal-to-Noise Ratio)
 * SSIM (Structural Similarity Index)
@@ -167,17 +160,20 @@ http://127.0.0.1:7860
 
 ## Limitations
 
-* May over-saturate colors in some cases
-* Requires sufficient training data
-* GAN training can be unstable
+* Performance depends on dataset domain
+* Struggles with **out-of-distribution images** (e.g., aquarium or indoor scenes)
+* GAN training may introduce noise/artifacts
+* Fine details may be slightly blurred
 
 ---
 
 ## Key Highlights
 
-* Uses **unpaired learning (CycleGAN)**
-* Enhanced with **Perceptual Loss (VGG-based)**
-* Full pipeline: training → inference → deployment
+* Unpaired image translation using **CycleGAN**
+* Enhanced with **VGG-based Perceptual Loss**
+* End-to-end pipeline:
+
+  * Training → Evaluation → Deployment
 * Interactive demo included
 
 ---
@@ -193,20 +189,14 @@ http://127.0.0.1:7860
 
 ## Future Improvements
 
-* Add attention mechanism
-* Use Wasserstein GAN for stability
-* Improve dataset diversity
-* Deploy on cloud (Hugging Face / Streamlit Cloud)
+* Incorporate attention mechanisms
+* Use Wasserstein GAN for improved stability
+* Train on larger and more diverse datasets
+* Deploy on cloud platforms (Hugging Face / Streamlit Cloud)
 
 ---
 
 ## Author
 
-[Chethana T V]
-
----
-
-## Conclusion
-
-This project demonstrates how **GANs combined with perceptual learning** can effectively solve real-world image degradation problems, especially in challenging environments like underwater imaging.
+**Chethana T V**
 
