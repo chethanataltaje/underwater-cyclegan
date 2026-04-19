@@ -104,7 +104,7 @@ python train.py
 
 * Image size: **128 × 128**
 * Batch size: **1** (important for GAN stability)
-* Epochs: **~20–30 (optimal for this setup)**
+* Epochs: **40-50**
 
 ### Outputs:
 
